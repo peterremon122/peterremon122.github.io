@@ -1,0 +1,247 @@
+/* ==========================================================================
+   CASE STUDIES — shared skeleton + bespoke compositions per project
+   ========================================================================== */
+.case-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; color: var(--muted); margin-bottom: clamp(1.4rem, 3vw, 2.4rem); }
+.case-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2rem; }
+.mast { position: relative; padding-top: calc(var(--nav-h) + clamp(2.5rem, 6vw, 5rem)); padding-bottom: clamp(2.5rem, 6vw, 5rem); }
+.mast__title { margin-bottom: clamp(1.4rem, 3vw, 2.4rem); font-size: var(--step-5); }
+.mast__caption { color: var(--muted); font-size: 0.76rem; max-width: 38em; }
+
+/* ---- I PANEL masthead: copy left, plates right ---------------------------------------- */
+.mast--ipanel { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); align-items: center; }
+.mast--ipanel .mast__copy { grid-column: 1 / span 6; }
+.mast--ipanel .mast__title { font-size: var(--step-4); }
+.mast--ipanel .mast__plates { grid-column: 8 / -1; position: relative; padding-bottom: 12%; }
+.mast--ipanel .mast__plate-a { width: 72%; }
+.mast--ipanel .mast__plate-b { position: absolute; right: 0; bottom: 4%; width: 44%; }
+.mast--ipanel .mast__plate-b img { border: 0.45rem solid var(--paper-bright); }
+.mast--ipanel .mast__caption { margin-top: 1.2rem; position: relative; max-width: 52%; }
+@media (max-width: 900px) {
+  .mast--ipanel .mast__copy, .mast--ipanel .mast__plates { grid-column: 1 / -1; }
+  .mast--ipanel .mast__plates { margin-top: 2.5rem; }
+}
+
+/* ---- Infinity masthead: type over a wide photograph --------------------------------------- */
+.mast--infinity { padding-bottom: 0; }
+.mast--infinity .mast__copy { position: relative; z-index: 2; }
+.mast--infinity .mast__row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); align-items: end; }
+.mast--infinity .mast__row .lead { grid-column: 1 / span 6; }
+.mast--infinity .mast__row .case-links { grid-column: 8 / -1; margin-top: 0; }
+.mast--infinity .mast__photo { position: relative; margin-top: clamp(1.5rem, 4vw, 3rem); }
+.mast--infinity .mast__venue { margin-left: auto; width: 82%; margin-right: calc(var(--gutter) * -1); }
+.mast--infinity .mast__venue img { aspect-ratio: 16 / 8; object-fit: cover; }
+.mast--infinity .mast__brand { position: absolute; left: var(--gutter); bottom: 2.6rem; width: min(24%, 20rem); }
+.mast--infinity .mast__brand img { border: 0.45rem solid var(--paper-bright); }
+.mast--infinity .mast__caption { margin-top: 0.9rem; padding-left: 0; }
+@media (max-width: 900px) {
+  .mast--infinity .mast__row .lead, .mast--infinity .mast__row .case-links { grid-column: 1 / -1; }
+  .mast--infinity .mast__row .case-links { margin-top: 1.4rem; }
+  .mast--infinity .mast__venue { width: calc(100% + var(--gutter)); }
+  .mast--infinity .mast__venue img { aspect-ratio: 4 / 3; }
+  .mast--infinity .mast__brand { position: relative; left: auto; bottom: auto; width: 54%; margin: -2.5rem 0 0 auto; }
+}
+
+/* ---- MetroSync masthead: pure type, the map arrives right after -------------------------------- */
+.mast--metro .mast__row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); align-items: end; }
+.mast--metro .mast__row .lead { grid-column: 1 / span 7; }
+.mast--metro .mast__row .case-links { grid-column: 9 / -1; margin-top: 0; }
+.mast--metro .mast__title { max-width: 8em; }
+@media (max-width: 900px) { .mast--metro .mast__row .lead, .mast--metro .mast__row .case-links { grid-column: 1 / -1; } .mast--metro .mast__row .case-links { margin-top: 1.4rem; } }
+@media (max-width: 360px) {
+  .mast--metro .mast__title { max-width: none; font-size: clamp(2.4rem, 11vw, 2.7rem); white-space: nowrap; }
+}
+
+/* ---- API masthead: title + request console ------------------------------------------------------ */
+.mast--api { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); align-items: end; }
+.mast--api .mast__copy { grid-column: 1 / span 6; }
+.mast--api .mast__title { font-size: var(--step-4); }
+.console { grid-column: 8 / -1; display: grid; gap: 1.1rem; }
+.console__title { color: var(--muted); }
+.console__routes { border-top: 1px solid var(--ink); }
+.console__routes label { display: grid; grid-template-columns: 4.2rem minmax(0, 1.2fr) minmax(0, 1fr); gap: 0.8rem; align-items: baseline; padding: 0.7rem 0.3rem; border-bottom: 1px solid var(--rule); cursor: pointer; font-family: var(--font-mono); font-size: var(--mono-size); transition: background var(--t-fast), padding var(--t-base) var(--ease-out); position: relative; }
+.console__routes label:hover { background: rgb(205 238 246 / 35%); }
+.console__routes label.is-on { background: rgb(205 238 246 / 60%); padding-left: 0.9rem; }
+.console__routes label.is-on::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--vermilion-bright); }
+.console__routes input { position: absolute; opacity: 0; pointer-events: none; }
+.console__routes label:has(input:focus-visible) { outline: 2px solid var(--vermilion); outline-offset: 2px; }
+.console__routes b { color: var(--cyan-deep); font-weight: 600; }
+.console__routes b[data-method='POST'], .console__routes b[data-method='DELETE'] { color: var(--vermilion); }
+.console__routes code { color: var(--ink); overflow-wrap: anywhere; }
+.console__routes span { color: var(--muted); }
+.console__toggle { display: flex; gap: 0.7rem; align-items: center; font-size: 0.92rem; cursor: pointer; }
+.console__toggle.is-off { color: var(--muted); cursor: not-allowed; }
+.console__toggle input { width: 1.1rem; height: 1.1rem; accent-color: var(--vermilion); }
+.console .btn { justify-self: start; }
+@media (max-width: 900px) {
+  .mast--api .mast__copy, .console { grid-column: 1 / -1; }
+  .console { margin-top: 2.5rem; }
+  .console__routes label { grid-template-columns: 3.6rem 1fr; }
+  .console__routes span { grid-column: 2; }
+}
+
+/* ---- Facts --------------------------------------------------------------------------------------- */
+.case-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding-block: 1.6rem; border-block: 1px solid var(--rule); background: rgb(241 236 223 / 70%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.case-facts div { display: grid; gap: 0.35rem; }
+.case-facts span { color: var(--muted); }
+.case-facts strong { font-weight: 560; color: var(--ink); }
+@media (max-width: 760px) { .case-facts { grid-template-columns: 1fr; gap: 1rem; } }
+
+/* ---- Brief ------------------------------------------------------------------------------------------ */
+.case-brief { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); }
+.case-brief__mark { grid-column: 1 / -1; margin-bottom: 1.4rem; }
+.case-brief__premise { grid-column: 3 / span 9; margin-bottom: clamp(2.5rem, 6vw, 5rem); max-width: 16em; }
+.case-brief__cols { grid-column: 3 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 3rem); }
+.case-brief__cols h3 { font-family: var(--font-mono); font-size: var(--mono-size); font-weight: 500; letter-spacing: 0.02em; color: var(--vermilion); margin-bottom: 0.7rem; }
+.case-brief__cols p { font-size: 0.97rem; }
+.case--metrosync .case-brief__premise, .case--metrosync .case-brief__cols { grid-column: 1 / -1; }
+.case--ecommerce-api .case-brief__premise { grid-column: 1 / span 8; }
+.case--ecommerce-api .case-brief__cols { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .case-brief__premise, .case-brief__cols { grid-column: 1 / -1; }
+  .case-brief__cols { grid-template-columns: 1fr; }
+}
+
+/* ---- Step tabs (shared by journey / hall) ------------------------------------------------------------ */
+.steptabs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+.steptabs__tab { position: relative; display: grid; gap: 0.3rem; text-align: left; padding: 1rem 1rem 1.1rem 0; align-content: start; transition: color var(--t-fast); }
+.steptabs__tab::before { content: ''; position: absolute; left: 0; right: 0.6rem; top: -1px; height: 3px; background: var(--vermilion-bright); transform: scaleX(0); transform-origin: left; transition: transform var(--t-base) var(--ease-out); }
+.steptabs__tab[aria-pressed='true']::before { transform: scaleX(1); }
+.steptabs__tab .mono { color: var(--vermilion); }
+.steptabs__tab strong { font-family: var(--font-serif); font-weight: 400; font-size: var(--step-1); letter-spacing: -0.03em; color: var(--ink); line-height: 1.05; }
+.steptabs__tab small { font-size: 0.82rem; color: var(--muted); line-height: 1.4; display: none; }
+.steptabs__tab[aria-pressed='false'] { color: var(--muted); }
+.steptabs__tab[aria-pressed='false'] strong { color: var(--ink-soft); }
+.steptabs__tab:hover strong { color: var(--vermilion); }
+@media (min-width: 761px) { .hall .steptabs__tab small { display: block; } }
+@media (max-width: 760px) { .steptabs { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---- I PANEL journey ---------------------------------------------------------------------------------- */
+.journey__head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); margin-bottom: clamp(2rem, 5vw, 4rem); }
+.journey__head .mark { grid-column: 1 / -1; margin-bottom: 1.2rem; }
+.journey__head h2 { grid-column: 1 / span 7; }
+.journey__head .lead { grid-column: 9 / -1; align-self: end; font-size: var(--step-0); }
+.journey__body { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); align-items: start; }
+.journey__stage { grid-column: 1 / span 8; position: sticky; top: calc(var(--nav-h) + 1rem); display: grid; gap: 1rem; }
+.journey__scene { aspect-ratio: 1.9 / 1; }
+.journey__caption { color: var(--muted); min-height: 2.6em; }
+.journey__steps { grid-column: 10 / -1; padding-top: 6vh; }
+.journey__steps li { min-height: 58vh; padding-block: 1rem; opacity: 0.38; transition: opacity var(--t-base); border-left: 1px solid var(--rule); padding-left: 1.4rem; position: relative; }
+.journey__steps li::before { content: ''; position: absolute; left: -1px; top: 1rem; width: 3px; height: 0; background: var(--vermilion-bright); transition: height var(--t-base) var(--ease-out); }
+.journey__steps li.is-active { opacity: 1; }
+.journey__steps li.is-active::before { height: 3rem; }
+.journey__steps .mono { color: var(--vermilion); }
+.journey__steps h3 { font-size: var(--step-2); margin: 0.4rem 0 0.7rem; letter-spacing: -0.04em; }
+.journey__steps p { max-width: 22em; }
+@media (max-width: 960px) {
+  .journey__head h2, .journey__head .lead { grid-column: 1 / -1; }
+  .journey__head .lead { margin-top: 1.2rem; }
+  .journey__stage { grid-column: 1 / -1; position: static; }
+  .journey__scene { aspect-ratio: 1.15 / 1; }
+  .journey__steps { grid-column: 1 / -1; padding-top: 2rem; }
+  .journey__steps li { min-height: 0; opacity: 1; padding-bottom: 1.6rem; }
+}
+
+/* ---- Transaction statement ------------------------------------------------------------------------------ */
+.txn { padding-block: clamp(2rem, 5vw, 4rem); display: grid; gap: 1rem; }
+.txn .rule { background: var(--vermilion-bright); }
+.txn .mono { color: var(--muted); }
+.txn__line { font-family: var(--font-serif); font-weight: 320; font-size: var(--step-3); letter-spacing: -0.04em; line-height: 1.02; max-width: 17em; color: var(--ink); }
+.txn__line em { color: var(--vermilion); }
+
+.case-archwrap { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.case-boundary { margin-top: 1rem; max-width: 44em; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.95rem; }
+.case-tests { margin-top: 2rem; display: grid; gap: 0.5rem; max-width: 44em; }
+.case-tests h3 { font-family: var(--font-mono); font-size: var(--mono-size); font-weight: 500; color: var(--vermilion); }
+
+/* ---- Infinity hall ---------------------------------------------------------------------------------------- */
+.hall__head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); margin-bottom: clamp(1rem, 3vw, 2rem); }
+.hall__head .mark { grid-column: 1 / -1; margin-bottom: 1.2rem; }
+.hall__head h2 { grid-column: 1 / span 8; }
+.hall__head .lead { grid-column: 9 / -1; align-self: end; font-size: var(--step-0); }
+.hall__scene { aspect-ratio: 2.05 / 1; margin-bottom: 1rem; }
+.hall__caption { color: var(--muted); margin-top: 1rem; max-width: 60em; min-height: 2.6em; }
+@media (max-width: 860px) { .hall__head h2, .hall__head .lead { grid-column: 1 / -1; } .hall__head .lead { margin-top: 1.2rem; } .hall__scene { aspect-ratio: 1.05 / 1; } }
+
+/* ---- MetroSync rooms ----------------------------------------------------------------------------------------- */
+.rooms__head { margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.rooms__head .mark { margin-bottom: 1.2rem; }
+.rooms__body { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); align-items: start; }
+.rooms__controls { grid-column: 1 / span 4; display: grid; gap: 1.6rem; position: relative; z-index: 3; }
+.rooms__controls .lead { font-size: var(--step-0); }
+.rooms__stations { border: 0; display: grid; min-width: 0; }
+.rooms__stations legend { font-family: var(--font-mono); font-size: var(--mono-size); color: var(--muted); padding-bottom: 0.7rem; margin-bottom: 0; border-bottom: 1px solid var(--ink); width: 100%; }
+.rooms__stations label { position: relative; display: block; padding: 0.7rem 0.3rem; border-bottom: 1px solid var(--rule); cursor: pointer; font-family: var(--font-serif); font-size: var(--step-1); letter-spacing: -0.03em; color: var(--ink-soft); transition: padding var(--t-base) var(--ease-out), color var(--t-fast); }
+.rooms__stations label:hover { color: var(--vermilion); }
+.rooms__stations label.is-on { color: var(--ink); padding-left: 1rem; background: rgb(205 238 246 / 55%); }
+.rooms__stations label.is-on::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--vermilion-bright); }
+.rooms__stations input { position: absolute; opacity: 0; pointer-events: none; }
+.rooms__stations label:has(input:focus-visible) { outline: 2px solid var(--vermilion); outline-offset: 2px; }
+.rooms__legend { color: var(--muted); margin-bottom: 0.7rem; }
+.rooms__readout { padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.97rem; color: var(--ink-soft); min-height: 5.5em; }
+.rooms__stage { grid-column: 5 / -1; margin-right: calc(var(--gutter) * -0.6); }
+.rooms__scene { aspect-ratio: 1.38 / 1; }
+.rooms__caption { color: var(--muted); font-size: 0.76rem; margin-top: 0.8rem; max-width: 46em; }
+@media (max-width: 900px) {
+  .rooms__controls, .rooms__stage { grid-column: 1 / -1; }
+  .rooms__stage { margin-right: 0; margin-top: 2rem; }
+  .rooms__scene { aspect-ratio: 1 / 1; }
+}
+
+/* ---- Pinned scene tags (shown only when active, readable on busy imagery) ----------------------------------------- */
+.scene-label--tag .scene-label__inner { background: rgb(248 245 237 / 92%); padding: 0.28rem 0.6rem; border: 1px solid var(--rule); transform: translate(-50%, -100%); margin-top: -0.4rem; }
+.scene-label--tag .scene-label__inner::before { display: none; }
+.scene-label--tag:not(.is-active) { display: none; }
+.scene-label--above .scene-label__inner { transform: translate(-50%, -100%); }
+
+/* ---- API pipeline ------------------------------------------------------------------------------------------------ */
+.pipeline { padding-block: clamp(2rem, 5vw, 4rem); }
+.pipeline__head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); margin-bottom: 0.5rem; align-items: end; }
+.pipeline__head h2 { grid-column: 1 / span 7; }
+.pipeline__head .lead { grid-column: 9 / -1; font-size: var(--step-0); }
+.pipeline__scene { aspect-ratio: 3.1 / 1; }
+.pipeline__readout { font-family: var(--font-serif); font-size: var(--step-2); letter-spacing: -0.03em; line-height: 1.12; color: var(--ink); max-width: 26em; min-height: 3.4em; margin-top: 0.5rem; }
+.pipeline__caption { color: var(--muted); font-size: 0.76rem; margin-top: 0.6rem; }
+@media (max-width: 900px) { .pipeline__head h2, .pipeline__head .lead { grid-column: 1 / -1; } .pipeline__head .lead { margin-top: 1rem; } .pipeline__scene { aspect-ratio: 1.1 / 1; } .scene-label--above { display: none; } }
+
+/* ---- Proof ------------------------------------------------------------------------------------------------------------ */
+.case-proof { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); }
+.case-proof__head { grid-column: 1 / span 5; position: sticky; top: calc(var(--nav-h) + 2rem); align-self: start; display: grid; gap: 1.2rem; }
+.case-proof__list { grid-column: 7 / -1; border-top: 1px solid var(--ink); counter-reset: p; }
+.case-proof__list li { position: relative; padding: 1.3rem 0 1.3rem 2rem; border-bottom: 1px solid var(--rule); }
+.case-proof__list li::before { content: ''; position: absolute; left: 0; top: 1.75rem; width: 0.55rem; height: 0.55rem; background: var(--cyan); }
+.case-proof__list p { color: var(--ink-soft); }
+@media (max-width: 860px) { .case-proof__head, .case-proof__list { grid-column: 1 / -1; position: static; } .case-proof__list { margin-top: 2rem; } }
+
+/* ---- Architecture ------------------------------------------------------------------------------------------------------ */
+/* Every case study reaches the same navy "machine room" for its architecture —
+   the dimensional layer taking over to present the structural facts. */
+.case-architecture { background: var(--navy); border-block: 1px solid var(--navy-line); color: var(--on-navy-soft); }
+.case-architecture__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); row-gap: 3rem; }
+.case-architecture__grid > header { grid-column: 1 / span 5; display: grid; gap: 1.2rem; align-content: start; }
+.case-architecture__grid > header .mark { color: var(--cyan-bright); }
+.case-architecture__grid > header h2 { color: var(--on-navy); }
+.case-architecture__grid > header .lead { color: var(--on-navy-soft); }
+.case-architecture__layers { grid-column: 7 / -1; border-top: 1px solid var(--navy-line); }
+.case-architecture__layers li { padding: 1.4rem 0; border-bottom: 1px solid var(--navy-line); display: grid; gap: 0.4rem; }
+.case-architecture__layers .mono { color: var(--vermilion-on-navy); }
+.case-architecture__layers h3 { font-size: var(--step-2); letter-spacing: -0.04em; color: var(--on-navy); }
+.case-architecture__layers p { color: var(--on-navy-soft); }
+.case-architecture__bounds { grid-column: 7 / -1; padding: 1.2rem 0 0 1.2rem; border-left: 3px solid var(--vermilion-bright); }
+.case-architecture__bounds h3 { font-family: var(--font-mono); font-size: var(--mono-size); font-weight: 500; color: var(--vermilion-on-navy); margin-bottom: 0.5rem; }
+.case-architecture__bounds p { color: var(--on-navy-soft); font-size: 0.97rem; }
+@media (max-width: 860px) { .case-architecture__grid > header, .case-architecture__layers, .case-architecture__bounds { grid-column: 1 / -1; } }
+
+/* ---- Decisions / stack / pager ------------------------------------------------------------------------------------------------ */
+.case-decisions h2 { max-width: 12em; margin-bottom: clamp(2rem, 5vw, 4rem); }
+.case-decisions__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 3rem); }
+.case-decisions__list li { padding-top: 1.2rem; border-top: 2px solid var(--ink); }
+.case-decisions__list p { color: var(--ink-soft); }
+@media (max-width: 860px) { .case-decisions__list { grid-template-columns: 1fr; } }
+.case-stack { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding-block: 2.5rem; border-block: 1px solid var(--rule); }
+.case-stack h2 { font-size: var(--step-2); }
+.case-pager { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: clamp(2rem, 5vw, 4rem); }
+.case-pager a { display: grid; gap: 0.4rem; max-width: 22rem; }
+.case-pager .mono { color: var(--muted); }
+.case-pager strong { font-family: var(--font-serif); font-weight: 350; font-size: var(--step-3); letter-spacing: -0.045em; line-height: 1; color: var(--ink); transition: color var(--t-fast); }
+.case-pager a:hover strong { color: var(--vermilion); }
+.case-pager__next { text-align: right; margin-left: auto; }

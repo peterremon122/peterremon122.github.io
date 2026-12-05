@@ -1,0 +1,33 @@
+/* ==========================================================================
+   STAGE — anchors, pinned annotations, fallbacks, route veil
+   ========================================================================== */
+.scene-anchor { position: relative; width: 100%; pointer-events: none; }
+.scene-anchor > * { pointer-events: auto; }
+
+/* Static drawing while the scene loads / when WebGL is unavailable */
+.scene-fallback {
+  position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink);
+  opacity: 0.55; transition: opacity 0.9s ease; pointer-events: none;
+}
+.scene-fallback svg { width: min(100%, 34rem); max-height: 100%; height: auto; }
+.scene-anchor[data-status='ready'] .scene-fallback { opacity: 0; }
+
+/* Annotations pinned to 3D objects by the engine (transform is written per frame) */
+.scene-label {
+  position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity 0.6s ease 0.4s;
+  will-change: transform; white-space: nowrap;
+}
+.scene-label[data-on='1'] { opacity: 1; }
+.scene-label__inner {
+  display: flex; align-items: center; gap: 0.7rem; transform: translateY(-50%);
+  font-family: var(--font-mono); font-size: var(--mono-size); color: var(--ink-soft); letter-spacing: 0.02em;
+}
+.scene-label__inner::before { content: ''; width: clamp(1.6rem, 4vw, 4rem); height: 1px; background: var(--ink); opacity: 0.6; }
+.scene-label__inner b { font-weight: 500; color: var(--vermilion); }
+
+/* Route veil */
+.route-veil {
+  position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--paper);
+  visibility: hidden; opacity: 0; pointer-events: none;
+}
+.route-veil span { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--vermilion-bright); }

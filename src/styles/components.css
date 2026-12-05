@@ -1,0 +1,98 @@
+/* ==========================================================================
+   SHARED COMPONENTS — page head, closing, architecture maps, figures
+   ========================================================================== */
+
+/* ---- Page head: type is the composition; the scene shares its space --------- */
+.page-head {
+  position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem);
+  padding-top: calc(var(--nav-h) + clamp(3rem, 8vw, 7rem)); padding-bottom: clamp(3rem, 7vw, 6rem); min-height: min(46rem, 80svh);
+  align-content: end;
+}
+.page-head__copy { grid-column: 1 / span 8; position: relative; z-index: 2; }
+.page-head__meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; color: var(--muted); margin-bottom: clamp(1.4rem, 3vw, 2.4rem); }
+.page-head__title { max-width: 11em; margin-bottom: clamp(1.4rem, 3vw, 2.4rem); }
+.page-head__lead { max-width: 28em; }
+.page-head__scene { position: absolute; right: 0; bottom: 0; top: var(--nav-h); width: min(52%, 46rem); z-index: 0; }
+.page-head__scene .scene-anchor { height: 100%; }
+@media (max-width: 820px) {
+  .page-head { min-height: 0; display: block; padding-top: calc(var(--nav-h) + 2.2rem); }
+  .page-head__scene { position: relative; width: 100%; top: auto; height: clamp(15rem, 62vw, 24rem); margin-top: 1.5rem; }
+}
+html[dir='rtl'] .page-head__copy { grid-column: 1 / span 6; }
+html[dir='rtl'] .page-head__scene {
+  right: auto;
+  left: 0;
+  width: min(45%, 46rem);
+}
+@media (max-width: 820px) {
+  html[dir='rtl'] .page-head__scene { width: 100%; }
+}
+
+/* ---- Closing invitation ---------------------------------------------------------- */
+/* The closing section is the last thing on every page before the footer — the
+   deliberate navy "finale" of the Navy–Ivory–Vermilion rhythm. The 3D hero scene
+   (transparent canvas) sits directly on it; only its colors change by context. */
+.closing { position: relative; padding-block: var(--section); color: var(--on-navy-soft); }
+.closing::before { content: ''; position: absolute; inset: 0; z-index: var(--z-grid); background: var(--navy); }
+.closing .scene-fallback { color: var(--on-navy-soft); }
+.closing__copy .mark { color: var(--cyan-bright); }
+.closing__copy .mark::before { background: var(--vermilion-bright); }
+.closing__title { color: var(--on-navy); }
+.closing__title em, .closing__title .italic-serif { color: var(--vermilion-bright); }
+.closing .lead { color: var(--on-navy-soft); }
+.closing .link { color: var(--on-navy); background-image: linear-gradient(var(--on-navy), var(--on-navy)); }
+.closing .link:hover, .closing .link:focus-visible { color: var(--vermilion-on-navy); background-image: linear-gradient(var(--vermilion-on-navy), var(--vermilion-on-navy)); }
+.closing__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); align-items: center; }
+.closing__copy { grid-column: 1 / span 7; position: relative; z-index: 2; }
+.closing__copy .mark { margin-bottom: 1.6rem; }
+.closing__title { max-width: 9em; margin-bottom: 1.6rem; }
+.closing__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; margin-top: 2rem; }
+.closing__scene { grid-column: 8 / -1; aspect-ratio: 1 / 1.05; }
+@media (max-width: 860px) {
+  .closing__copy { grid-column: 1 / -1; }
+  .closing__scene { grid-column: 1 / -1; aspect-ratio: 1.3 / 1; margin-top: 1rem; }
+}
+
+/* ---- Architecture maps ------------------------------------------------------------ */
+.archmap { margin: 0; }
+.archmap__scroll { overflow-x: auto; padding-block: 0.5rem; }
+.archmap__svg { width: 100%; min-width: 40rem; height: auto; overflow: visible; }
+.archmap__node rect { fill: rgb(248 245 237 / 78%); stroke: var(--ink); stroke-width: 1; }
+.archmap__node.is-accent rect { stroke: var(--cyan-deep); fill: rgb(205 238 246 / 55%); }
+.archmap__tick { fill: none; stroke: var(--vermilion-bright); stroke-width: 2; }
+.archmap__title { font-family: var(--font-serif); font-size: 19px; fill: var(--ink); letter-spacing: -0.02em; }
+.archmap__detail { font-family: var(--font-mono); font-size: 11.5px; fill: var(--muted); }
+.archmap__zone { font-family: var(--font-mono); font-size: 12px; fill: var(--muted); }
+.archmap__zone--b { fill: var(--vermilion); }
+.archmap__boundary { stroke: var(--vermilion-bright); stroke-width: 1; stroke-dasharray: 5 6; fill: none; }
+.archmap__wire { fill: none; stroke: var(--cyan); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.archmap.is-in .archmap__wire { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s var(--ease-io) 0.2s; }
+.archmap__note { margin-top: 0.8rem; color: var(--muted); max-width: 52em; }
+html[dir='rtl'] .archmap__title,
+html[dir='rtl'] .archmap__detail,
+html[dir='rtl'] .archmap__zone {
+  font-family: 'Cairo Variable', 'Cairo', sans-serif;
+  letter-spacing: 0;
+}
+@media (prefers-reduced-motion: reduce) { .archmap__wire { stroke-dashoffset: 0; } }
+
+/* ---- Figures / plates ------------------------------------------------------------- */
+.plate { position: relative; margin: 0; }
+.plate img { width: 100%; height: auto; }
+.plate figcaption { margin-top: 0.7rem; color: var(--muted); font-family: var(--font-mono); font-size: var(--mono-size); line-height: 1.45; }
+.plate--lift img { box-shadow: 0 1.6rem 3rem -1.2rem rgb(11 34 51 / 45%), 0 0.2rem 0.6rem rgb(11 34 51 / 14%); }
+
+/* ---- Forms ------------------------------------------------------------------------ */
+.field { display: grid; gap: 0.5rem; }
+.field label { font-family: var(--font-mono); font-size: var(--mono-size); color: var(--muted); }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 0.75rem 0; background: transparent; border: 0; border-bottom: 1px solid var(--ink);
+  border-radius: 0; font-size: var(--step-1); color: var(--ink); font-family: var(--font-serif); letter-spacing: -0.01em;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.field textarea { resize: vertical; min-height: 8rem; line-height: 1.4; }
+.field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 14px) 60%, calc(100% - 8px) 60%; background-size: 6px 6px; background-repeat: no-repeat; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 0; border-color: var(--vermilion); box-shadow: 0 1px 0 var(--vermilion); }
+
+/* ---- 404 / missing project ------------------------------------------------------------ */
+.not-found { padding-top: calc(var(--nav-h) + 6rem); padding-bottom: 8rem; min-height: 80svh; display: grid; align-content: center; gap: 1.8rem; justify-items: start; }

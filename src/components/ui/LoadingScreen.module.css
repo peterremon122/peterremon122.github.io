@@ -1,0 +1,92 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  width: min(100%, 30rem);
+  text-align: center;
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.mark img {
+  width: 100%;
+  height: 100%;
+}
+
+.markPulse {
+  position: absolute;
+  inset: -0.65rem;
+  border: 1px solid rgb(201 60 36 / 24%);
+  border-radius: 0.75rem;
+  animation: mark-pulse 1.8s ease-out infinite;
+}
+
+.message {
+  max-width: 24rem;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.progress {
+  position: relative;
+  width: 6rem;
+  height: 2px;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+.progressPulse {
+  position: absolute;
+  inset: 0;
+  background: var(--vermilion);
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  animation: progress-sweep 1.5s ease-in-out infinite;
+}
+
+@keyframes mark-pulse {
+  0% { opacity: 0.7; transform: scale(0.88); }
+  75%, 100% { opacity: 0; transform: scale(1.2); }
+}
+
+@keyframes progress-sweep {
+  0% { transform: translateX(-100%) scaleX(0.35); }
+  50% { transform: translateX(90%) scaleX(0.75); }
+  100% { transform: translateX(260%) scaleX(0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markPulse,
+  .progressPulse {
+    animation: none;
+  }
+
+  .markPulse {
+    opacity: 0.45;
+    transform: none;
+  }
+
+  .progressPulse {
+    transform: scaleX(0.55);
+  }
+}

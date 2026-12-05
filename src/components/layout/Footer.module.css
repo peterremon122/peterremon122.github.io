@@ -1,0 +1,604 @@
+/* ==========================================================================
+   FOOTER — Precision Engineering Studio Footer
+   Scoped exclusively to the Footer component. Features scroll-triggered
+   staggered reveal, pointer-tracked drafting grid illumination, and
+   tactile micro-interactions tailored to an engineering identity.
+   ========================================================================== */
+
+.footer {
+  --mx: 18%;
+  --my: 30%;
+  position: relative;
+  z-index: var(--z-content);
+  background: #f8f5ed;
+  background-image: radial-gradient(
+    ellipse 48% 70% at 14% 22%,
+    rgb(20 163 199 / 4.5%) 0%,
+    rgb(11 34 51 / 2%) 55%,
+    transparent 100%
+  );
+  color: #171816;
+  box-shadow: inset 0 1px 0 rgb(11 34 51 / 16%);
+  overflow: clip;
+}
+
+/* Animated top architectural datum line (vermilion + cyan edge) */
+.datumLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c93c24 0%, #c93c24 72%, #14a3c7 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 850ms var(--ease-out);
+  z-index: 2;
+}
+
+.isIn .datumLine {
+  transform: scaleX(1);
+}
+
+/* Subtle static drafting grid */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(11 34 51 / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 34 51 / 3.5%) 1px, transparent 1px);
+  background-size: clamp(3.5rem, 8vw, 7rem) clamp(3.5rem, 8vw, 7rem);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 85%) 0%, rgb(0 0 0 / 25%) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 85%) 0%, rgb(0 0 0 / 25%) 100%);
+}
+
+/* Pointer-tracked precision cyan coordinate spotlight on the drafting grid */
+.gridGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(to right, rgb(20 163 199 / 14%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 163 199 / 14%) 1px, transparent 1px);
+  background-size: clamp(3.5rem, 8vw, 7rem) clamp(3.5rem, 8vw, 7rem);
+  mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000 0%, transparent 75%);
+  transition: opacity 320ms ease;
+}
+
+@media (hover: hover) {
+  .footer:hover .gridGlow {
+    opacity: 1;
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---- 4-Column Architectural Grid ----------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.72fr) minmax(0, 0.92fr) minmax(0, 1.15fr);
+  gap: clamp(1.75rem, 3.2vw, 3rem);
+  padding-block: clamp(2.1rem, 3.6vw, 3rem);
+  border-bottom: 1px solid rgb(11 34 51 / 22%);
+  align-items: start;
+}
+
+/* Staggered scroll entrance */
+.revealCol {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 680ms var(--ease-out) var(--col-delay, 0ms),
+    transform 680ms var(--ease-out) var(--col-delay, 0ms);
+}
+
+.isIn .revealCol {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Column 1: Engineering Conversion CTA -------------------------------- */
+.ctaCol {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+  padding-left: 1rem;
+  padding-right: clamp(0rem, 1.5vw, 1.25rem);
+  border-left: 1px solid rgb(11 34 51 / 14%);
+}
+
+.ctaCol::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: 1.25rem;
+  background: #14a3c7;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 600ms var(--ease-out) 220ms;
+}
+
+.isIn .ctaCol::before {
+  transform: scaleY(1);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0b2233;
+  font-weight: 550;
+}
+
+.liveDot {
+  position: relative;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #14a3c7;
+  flex-shrink: 0;
+}
+
+.liveDot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid rgb(20 163 199 / 55%);
+  animation: sysPulse 2.6s var(--ease-out) infinite;
+}
+
+@keyframes sysPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  75%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 340;
+  font-variation-settings: 'opsz' 72;
+  font-size: clamp(1.65rem, 2.35vw, 2.2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: #0b2233;
+  max-width: 13.5em;
+}
+
+.headline em {
+  color: #b52e21;
+  font-style: italic;
+}
+
+.pitch {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #34352f;
+  max-width: 28em;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+/* Primary Engineering Control Button: WhatsApp */
+.whatsappBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.84rem 1.3rem;
+  background: #0b2233;
+  color: #f8f5ed;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 580;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgb(92 214 242 / 24%);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color var(--t-base) var(--ease-out),
+    transform var(--t-fast) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out);
+}
+
+/* Smooth WhatsApp emerald-teal shutter sweep on hover */
+.whatsappBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #0d6859;
+  transform: translateY(102%);
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+/* Subtle light sheen sweep */
+.whatsappBtn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgb(92 214 242 / 18%) 50%,
+    transparent 100%
+  );
+  transition: left 620ms var(--ease-out);
+}
+
+.whatsappBtn:hover::before,
+.whatsappBtn:focus-visible::before {
+  transform: translateY(0);
+}
+
+.whatsappBtn:hover::after,
+.whatsappBtn:focus-visible::after {
+  left: 140%;
+}
+
+.whatsappBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px rgb(11 34 51 / 45%);
+}
+
+/* Precision engineering corner brackets */
+.btnCornerTL,
+.btnCornerBR {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  transition: transform 280ms var(--ease-out), border-color 280ms var(--ease-out);
+}
+
+.btnCornerTL {
+  top: 3px;
+  left: 3px;
+  border-top: 1.5px solid #5cd6f2;
+  border-left: 1.5px solid #5cd6f2;
+}
+
+.btnCornerBR {
+  right: 3px;
+  bottom: 3px;
+  border-right: 1.5px solid #5cd6f2;
+  border-bottom: 1.5px solid #5cd6f2;
+}
+
+.whatsappBtn:hover .btnCornerTL {
+  transform: translate(-1px, -1px);
+}
+
+.whatsappBtn:hover .btnCornerBR {
+  transform: translate(1px, 1px);
+}
+
+.whatsappIcon {
+  width: 1.02rem;
+  height: 1.02rem;
+  color: #5cd6f2;
+  flex-shrink: 0;
+  transition: color var(--t-fast), transform var(--t-base) var(--ease-out);
+}
+
+.whatsappBtn:hover .whatsappIcon {
+  color: #f8f5ed;
+  transform: scale(1.06);
+}
+
+.whatsappArrow {
+  font-size: 0.82rem;
+  opacity: 0.9;
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+.whatsappBtn:hover .whatsappArrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+/* Secondary Option: Project Brief Link */
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0;
+  color: #0b2233;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 550;
+  background: linear-gradient(#b52e21, #b52e21) 0 100% / 0 1px no-repeat;
+  border-bottom: 1px solid rgb(11 34 51 / 28%);
+  transition:
+    color var(--t-fast),
+    border-color var(--t-fast),
+    background-size var(--t-base) var(--ease-out);
+}
+
+.secondaryCta:hover,
+.secondaryCta:focus-visible {
+  color: #b52e21;
+  border-bottom-color: transparent;
+  background-size: 100% 1px;
+}
+
+.secondaryCta svg {
+  width: 0.88rem;
+  height: 0.88rem;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.secondaryCta:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.ctaNote {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #4a4942;
+  max-width: 36em;
+}
+
+/* ---- Columns 2, 3, 4 ----------------------------------------------------- */
+.col {
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.colTitle {
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #0b2233;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgb(11 34 51 / 14%);
+  background: linear-gradient(#14a3c7, #14a3c7) 0 100% / 14px 1px no-repeat;
+}
+
+.linkList {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.navLink,
+.projectLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.12rem 0;
+  color: #171816;
+  font-size: 0.92rem;
+  font-weight: 520;
+  transition: color var(--t-fast), transform var(--t-fast) var(--ease-out);
+}
+
+.navLink:hover,
+.projectLink:hover {
+  color: #b52e21;
+  transform: translateX(3px);
+}
+
+.projectIndex {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #0b6a86;
+  transition: color var(--t-fast);
+}
+
+.projectLink:hover .projectIndex {
+  color: #b52e21;
+}
+
+/* ---- Column 4: Direct Contact -------------------------------------------- */
+.contactList {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.contactItem {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.contactLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #5c5b53;
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.contactValue {
+  font-size: 0.9rem;
+  font-weight: 540;
+  color: #171816;
+  overflow-wrap: anywhere;
+  background: linear-gradient(#b52e21, #b52e21) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--t-base) var(--ease-out), color var(--t-fast);
+}
+
+.contactValue:hover {
+  color: #b52e21;
+  background-size: 100% 1px;
+}
+
+.copyBtn {
+  flex-shrink: 0;
+  padding: 0.22rem 0.5rem;
+  border: 1px solid rgb(23 24 22 / 20%);
+  background: #f1ecdf;
+  color: #171816;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.copyBtn:hover {
+  border-color: #0b2233;
+  background: #0b2233;
+  color: #f8f5ed;
+}
+
+.copyBtnCopied {
+  border-color: #0d6859;
+  background: #0d6859;
+  color: #f8f5ed;
+}
+
+/* ---- Bottom Colophon Bar ------------------------------------------------- */
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  padding: 0.85rem 0 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+  color: #4a4942;
+}
+
+.baseRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.topBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.52rem;
+  border: 1px solid rgb(23 24 22 / 22%);
+  color: #171816;
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.topBtn:hover {
+  background: #0b2233;
+  border-color: #0b2233;
+  color: #f8f5ed;
+}
+
+/* Focus ring tailored to light ivory surface */
+.footer :focus-visible {
+  outline: 2px solid #b52e21;
+  outline-offset: 3px;
+}
+
+/* ---- Responsive Breakpoints ---------------------------------------------- */
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 2.25rem;
+  }
+
+  .ctaCol {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-block: 1.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .datumLine,
+  .revealCol,
+  .ctaCol::before {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .liveDot::after {
+    animation: none;
+    display: none;
+  }
+
+  .gridGlow {
+    display: none;
+  }
+
+  .whatsappBtn,
+  .whatsappBtn::before,
+  .whatsappBtn::after,
+  .btnCornerTL,
+  .btnCornerBR,
+  .whatsappIcon,
+  .whatsappArrow,
+  .secondaryCta,
+  .secondaryCta svg,
+  .navLink,
+  .projectLink,
+  .projectIndex,
+  .contactValue,
+  .copyBtn,
+  .topBtn {
+    transition: none;
+  }
+
+  .whatsappBtn:hover,
+  .whatsappBtn:hover .btnCornerTL,
+  .whatsappBtn:hover .btnCornerBR,
+  .whatsappBtn:hover .whatsappIcon,
+  .whatsappBtn:hover .whatsappArrow,
+  .secondaryCta:hover svg,
+  .navLink:hover,
+  .projectLink:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,4 @@
+project_id = "portfolio-leads"
+
+[functions.submit-lead]
+verify_jwt = false

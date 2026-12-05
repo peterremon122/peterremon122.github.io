@@ -1,0 +1,694 @@
+/* ==========================================================================
+   CONTACT PAGE — Client Acquisition & Project Brief
+   Scoped exclusively to Contact.jsx via CSS Modules. Preserves the
+   portfolio's Navy / Ivory / Charcoal / Vermilion visual language.
+   ========================================================================== */
+
+/* ---- Hero Actions inside Navy PageHead ----------------------------------- */
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.heroPrimaryCta {
+  --btn-bg: var(--cta-bg);
+  --btn-fg: var(--cta-fg);
+  border-color: var(--cta-bg);
+}
+
+.heroPrimaryCta::before {
+  background: var(--on-navy);
+}
+
+.heroPrimaryCta:hover,
+.heroPrimaryCta:focus-visible {
+  color: var(--navy);
+  border-color: var(--on-navy);
+}
+
+.heroSecondaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-block: 0.3rem;
+  color: var(--on-navy);
+  font-weight: 540;
+  font-size: 0.94rem;
+  background: linear-gradient(var(--on-navy), var(--on-navy)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--t-base) var(--ease-out), color var(--t-fast);
+}
+
+.heroSecondaryLink:hover,
+.heroSecondaryLink:focus-visible {
+  color: var(--vermilion-on-navy);
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+/* ---- Main Acquisition Workspace ------------------------------------------ */
+.workspace {
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  row-gap: 3rem;
+  align-items: start;
+}
+
+/* ---- Left Rail: Reassurance, Next Steps & Secondary Channels ------------- */
+.rail {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: 2.25rem;
+  position: sticky;
+  top: calc(var(--nav-h) + 2rem);
+}
+
+.railIntro {
+  display: grid;
+  gap: 1rem;
+}
+
+.railLead {
+  color: var(--ink-soft);
+  font-size: var(--step-0);
+  line-height: 1.62;
+  max-width: 32em;
+}
+
+.reassuranceList {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--vermilion-bright);
+  color: var(--body);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+/* Next Steps */
+.stepsBlock {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.blockLabel {
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.stepsList {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.stepsList li {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.stepNum {
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+  color: var(--vermilion);
+  font-weight: 500;
+}
+
+.stepsList strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+
+.stepsList p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Secondary Channels */
+.secondaryChannels {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.channelRows {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.channelItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.channelItem:last-child {
+  border-bottom: 0;
+}
+
+.channelMeta {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.channelKind {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.channelLink {
+  font-size: 0.92rem;
+  font-weight: 540;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--vermilion), var(--vermilion)) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--t-base) var(--ease-out), color var(--t-fast);
+}
+
+.channelLink:hover,
+.channelLink:focus-visible {
+  color: var(--vermilion);
+  background-size: 100% 1px;
+}
+
+.copyBtn {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-bright);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.copyBtn:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--on-navy);
+}
+
+.copyBtnCopied {
+  background: var(--cyan-deep);
+  border-color: var(--cyan-deep);
+  color: var(--paper-bright);
+}
+
+/* ---- Right Column: Primary Project Inquiry Form -------------------------- */
+.formPanel {
+  grid-column: 6 / -1;
+  background: var(--paper-bright);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--navy);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  box-shadow: 0 1.4rem 3rem -1.8rem rgb(11 34 51 / 20%);
+}
+
+.formHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.formTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.formTag {
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+  color: var(--cyan-deep);
+}
+
+.form {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.fieldGroup {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.labelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.reqMark {
+  color: var(--vermilion);
+  margin-left: 0.2rem;
+}
+
+.optTag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.78rem 0.9rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  transition: border-color var(--t-fast), background-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  outline: 0;
+  background: var(--paper-bright);
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy);
+}
+
+.inputError {
+  border-color: var(--vermilion);
+  background: rgb(181 46 33 / 4%);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 8.5rem;
+}
+
+.select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 52%, calc(100% - 10px) 52%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.2rem;
+}
+
+.microcopy {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.errorMsg {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--vermilion);
+}
+
+/* Category Selector Grid */
+.categoryFieldset {
+  border: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.categoryOption {
+  position: relative;
+}
+
+.categoryInput {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.categoryLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 520;
+  cursor: pointer;
+  transition:
+    border-color var(--t-fast),
+    background-color var(--t-fast),
+    color var(--t-fast);
+}
+
+.categoryLabel::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--rule);
+  flex-shrink: 0;
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.categoryInput:hover + .categoryLabel {
+  border-color: var(--navy);
+  color: var(--ink);
+}
+
+.categoryInput:focus-visible + .categoryLabel {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.categoryInput:checked + .categoryLabel {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--on-navy);
+}
+
+.categoryInput:checked + .categoryLabel::after {
+  background: var(--vermilion-bright);
+  border-color: var(--vermilion-bright);
+}
+
+/* Progressive Disclosure: Optional Details */
+.optionalBlock {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.15rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.optionalToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px dashed var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+  text-align: left;
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.optionalToggle:hover {
+  border-color: var(--navy);
+  background: rgb(11 34 51 / 3%);
+}
+
+.optionalGrid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Submit Footer */
+.submitBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.submitNote {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  max-width: 26em;
+  line-height: 1.45;
+}
+
+/* OR Divider + Rectangular WhatsApp Direct Option */
+.orDivider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1.5rem 1.25rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.orDivider::before,
+.orDivider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.whatsappRect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  width: 100%;
+  padding: 1rem 1.15rem;
+  background: rgb(13 104 89 / 6%);
+  border: 1.5px solid #0d6859;
+  color: #095246;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+
+.whatsappRect:hover,
+.whatsappRect:focus-visible {
+  background: #0d6859;
+  color: var(--paper-bright);
+  transform: translateY(-1px);
+}
+
+.whatsappRectLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.whatsappRectIcon {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+}
+
+.whatsappRectText {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.whatsappRectText strong {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.whatsappRectText small {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.whatsappRectAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.whatsappRectAction svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.whatsappRect:hover .whatsappRectAction svg {
+  transform: translate(2px, -2px);
+}
+
+/* Submission Feedback State */
+.preparedBox {
+  margin-top: 1.5rem;
+  padding: 1.35rem 1.4rem;
+  background: var(--paper);
+  border: 1px solid var(--navy);
+  border-left: 4px solid var(--cyan-deep);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.submitFeedbackError {
+  border-left-color: var(--vermilion);
+}
+
+.preparedTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+
+.preparedText {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+.preparedActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  padding-top: 0.25rem;
+}
+
+.fallbackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: var(--on-navy);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+
+.fallbackBtn:hover {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.fallbackSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-bright);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.fallbackSecondary:hover {
+  border-color: var(--navy);
+  background: var(--paper);
+}
+
+/* ---- Responsive ---------------------------------------------------------- */
+@media (max-width: 960px) {
+  .rail,
+  .formPanel {
+    grid-column: 1 / -1;
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .row2,
+  .categoryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formPanel {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroSecondaryLink,
+  .channelLink,
+  .copyBtn,
+  .input,
+  .select,
+  .textarea,
+  .categoryLabel,
+  .categoryLabel::after,
+  .optionalToggle,
+  .whatsappRect,
+  .whatsappRectAction svg,
+  .fallbackBtn,
+  .fallbackSecondary {
+    transition: none;
+  }
+
+  .whatsappRect:hover,
+  .whatsappRect:hover .whatsappRectAction svg {
+    transform: none;
+  }
+}

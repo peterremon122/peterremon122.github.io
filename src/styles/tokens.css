@@ -1,0 +1,73 @@
+/* ==========================================================================
+   DESIGN TOKENS — "Beyond the Interface"
+   Warm editorial foundation (paper / ink / vermilion) + a dimensional layer
+   (ice / cyan / navy) that lives mostly inside the 3D stage.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Editorial foundation */
+  --paper: #f1ecdf;
+  --paper-deep: #e8e0cf;
+  --paper-bright: #f8f5ed;
+  --ink: #171816;
+  --ink-soft: #2b2c28;
+  --body: #34352f;
+  --muted: #5c5b53;
+  --rule: #c9c1b3;
+  --rule-soft: rgb(23 24 22 / 12%);
+  --vermilion: #b52e21;          /* text-safe */
+  --vermilion-bright: #d9472b;   /* graphics / 3D */
+
+  /* Dimensional layer */
+  --navy: #0b2233;
+  --navy-soft: #13304a;          /* raised navy surface (cards, dialog chrome) */
+  --navy-line: rgb(241 236 223 / 14%);  /* hairlines on navy */
+  --on-navy: #f1ecdf;            /* primary text on navy */
+  --on-navy-soft: rgb(241 236 223 / 68%); /* secondary text on navy */
+  --cyan: #14a3c7;
+  --cyan-deep: #0b6a86;          /* text-safe on paper */
+  --cyan-bright: #5cd6f2;        /* text-safe on navy */
+  --ice: #cdeef6;
+  --lum: #5cd6f2;
+
+  /* Conversion CTA */
+  --vermilion-on-navy: #ec6048;  /* small vermilion text on navy: 4.9:1 (the base #d9472b is 3.8:1, large text only) */
+  --cta-bg: #c93c24;             /* on-brand vermilion deep enough for AA: 4.6:1 with ivory label, 3.2:1 vs navy */
+  --cta-fg: var(--paper-bright);
+  --cta-bg-hover: var(--ink);
+
+  /* Type */
+  --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+
+  --step--1: clamp(0.78rem, 0.75rem + 0.12vw, 0.86rem);
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.55rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.2vw, 2.5rem);
+  --step-3: clamp(2.2rem, 1.5rem + 2.9vw, 4.2rem);
+  --step-4: clamp(2.7rem, 1.4rem + 5.2vw, 6.6rem);
+  --step-5: clamp(3.4rem, 1rem + 9.4vw, 11.5rem);
+  --mono-size: clamp(0.74rem, 0.71rem + 0.12vw, 0.82rem);
+
+  /* Layout */
+  --wrap: 88rem;
+  --gutter: clamp(1.1rem, 4.4vw, 4.5rem);
+  --section: clamp(5rem, 11vw, 10.5rem);
+  --nav-h: 4.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 180ms;
+  --t-base: 420ms;
+  --t-long: 900ms;
+
+  /* z layers */
+  --z-grid: 0;
+  --z-stage: 1;
+  --z-content: 2;
+  --z-nav: 60;
+  --z-overlay: 80;
+}

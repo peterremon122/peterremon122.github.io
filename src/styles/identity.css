@@ -1,0 +1,105 @@
+/* ==========================================================================
+   PHASE 2 — NAVY · IVORY · VERMILION IDENTITY
+   Navy becomes part of the actual interface: the navigation, a handful of
+   deliberate full-bleed bands, and the closing finale. Ivory stays the main
+   editorial surface; vermilion is reserved for the primary action and key marks.
+
+   Layering rule (see base.css): grid (0) < 3D canvas (1) < content (2).
+   Bands that contain NO 3D scene are simple opaque navy blocks above the canvas.
+   Bands that DO host a scene (closing, home MetroSync) paint their navy in a
+   pseudo-element *below* the canvas so the scene renders onto it.
+   ========================================================================== */
+
+/* Full-bleed band helper: extends the background past the centred .wrap column */
+.case-facts, .process, .layers, .cred-collection--huawei {
+  background: var(--navy);
+  box-shadow: 0 0 0 100vmax var(--navy);
+  clip-path: inset(0 -100vmax);
+  color: var(--on-navy-soft);
+}
+
+/* Focus rings need a lighter colour on navy to stay clearly visible */
+.case-facts :focus-visible, .process :focus-visible, .layers :focus-visible, .cred-collection--huawei :focus-visible,
+.closing :focus-visible, .note :focus-visible, .case-architecture :focus-visible, .work-item--metro :focus-visible,
+footer :focus-visible { outline-color: var(--cyan-bright); }
+
+/* Primary CTA on navy: hover flips to ivory instead of ink (ink would vanish) */
+.closing .btn--cta::before, .work-item--metro .btn--cta::before { background: var(--on-navy); }
+.closing .btn--cta:hover, .closing .btn--cta:focus-visible { color: var(--navy); border-color: var(--on-navy); }
+
+/* ---- Case study fact strip ------------------------------------------------ */
+.case-facts { border-block: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding-block: 1.8rem; }
+.case-facts span { color: var(--cyan-bright); }
+.case-facts strong { color: var(--on-navy); }
+
+/* ---- Services: process ----------------------------------------------------- */
+.process { margin-block: 0; }
+.process .mark { color: var(--cyan-bright); }
+.process .h-section, .process h3 { color: var(--on-navy); }
+.process .h-section em { color: var(--vermilion-bright); }
+.process .lead, .process p { color: var(--on-navy-soft); }
+.process__line.rule { background: var(--on-navy); opacity: 0.5; }
+.process__steps .mono { color: var(--vermilion-on-navy); }
+@media (max-width: 860px) { .process__steps { border-left-color: var(--navy-line); } }
+
+/* ---- About: practice layers --------------------------------------------------- */
+.layers .mark { color: var(--cyan-bright); }
+.layers .h-section, .layers__list strong { color: var(--on-navy); }
+.layers .h-section em { color: var(--vermilion-bright); }
+.layers .lead, .layers__list p { color: var(--on-navy-soft); }
+.layers__list { border-top-color: var(--navy-line); }
+.layers__list li { border-bottom-color: var(--navy-line); }
+.layers__list li:hover { background: rgb(92 214 242 / 8%); }
+.layers__list .mono:first-child { color: var(--vermilion-on-navy); }
+
+/* ---- Credentials: Huawei collection sits on navy, certificates as bright sheets ---- */
+.cred-collection--huawei { border-top: 0; }
+.cred-collection--huawei .cred-collection__head .mono { color: var(--vermilion-on-navy); }
+.cred-collection--huawei .h-section { color: var(--on-navy); }
+.cred-collection--huawei .h-section em { color: var(--on-navy-soft); }
+.cred-collection--huawei .cred-collection__head p:last-child { color: var(--on-navy-soft); }
+.cred-collection--huawei .cred__index { color: var(--on-navy-soft); }
+.cred-collection--huawei .cred__meta h3 { color: var(--on-navy); }
+.cred-collection--huawei .cred__meta p { color: var(--on-navy-soft); }
+.cred-collection--huawei .cred__action { color: var(--on-navy); }
+.cred-collection--huawei .cred__action:hover { color: var(--vermilion-on-navy); }
+.cred-collection--huawei .cred__sheet { box-shadow: 0 1.4rem 2.6rem -1rem rgb(0 0 0 / 55%), 0 0 0 1px var(--navy-line); }
+.cred-collection--huawei .cred__sheet:hover, .cred-collection--huawei .cred__sheet:focus-visible { box-shadow: 0 2rem 3rem -1rem rgb(0 0 0 / 65%), 0 0 0 2px var(--vermilion-bright); }
+
+/* ---- Home: MetroSync work item is a navy band; the map scene renders onto it -------- */
+.work-item--metro { border-top-color: transparent; color: var(--on-navy-soft); }
+.work-item--metro::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: var(--navy); z-index: var(--z-grid);
+}
+.work-item--metro > * { position: relative; z-index: var(--z-content); }
+.work-item--metro .work-item__num { color: var(--on-navy); }
+.work-item--metro .work-item__cat { color: var(--cyan-bright); }
+.work-item--metro .work-item__title { color: var(--on-navy); }
+.work-item--metro .work-item__title a { background-image: linear-gradient(var(--vermilion-bright), var(--vermilion-bright)); }
+.work-item--metro .work-item__summary { color: var(--on-navy-soft); }
+.work-item--metro .work-item__evidence { color: var(--on-navy); }
+.work-item--metro .work-item__note { color: var(--on-navy-soft); }
+.work-item--metro .link { color: var(--on-navy); background-image: linear-gradient(var(--on-navy), var(--on-navy)); }
+.work-item--metro .link:hover, .work-item--metro .link:focus-visible { color: var(--vermilion-on-navy); background-image: linear-gradient(var(--vermilion-on-navy), var(--vermilion-on-navy)); }
+.work-item--metro .scene-fallback { color: var(--on-navy-soft); }
+.work-item--metro + .work-item { border-top-color: transparent; }
+
+/* ---- Navy page heads (Credentials, Contact): the scene renders onto the navy ---------- */
+.page-head--navy { position: relative; }
+.page-head--navy::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: var(--navy); z-index: var(--z-grid);
+}
+.page-head--navy .page-head__meta { color: var(--on-navy-soft); }
+.page-head--navy .mark { color: var(--cyan-bright); }
+.page-head--navy .page-head__title { color: var(--on-navy); }
+.page-head--navy .page-head__lead { color: var(--on-navy-soft); }
+.page-head--navy .scene-fallback { color: var(--on-navy-soft); }
+.page-head--navy :focus-visible { outline-color: var(--cyan-bright); }
+/* keep the scene's bleed inside the navy block so nothing straddles the seam */
+.page-head--navy .page-head__scene { bottom: 6.5rem; }
+@media (max-width: 820px) {
+  .page-head--navy { padding-bottom: 6.5rem; }
+  .page-head--navy .page-head__scene { bottom: auto; }
+}

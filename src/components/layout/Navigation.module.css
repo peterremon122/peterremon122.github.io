@@ -1,0 +1,120 @@
+.header {
+  position: fixed; inset: 0 0 auto 0; z-index: var(--z-nav);
+  background: rgb(11 34 51 / 97%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-base), background var(--t-base);
+}
+.scrolled { border-bottom-color: var(--navy-line); background: rgb(11 34 51 / 97%); }
+
+.nav {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  height: var(--nav-h); max-width: calc(var(--wrap) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter);
+}
+
+.wordmark { display: inline-flex; align-items: center; gap: 0.8rem; color: var(--on-navy); }
+.wordmarkMark {
+  position: relative; display: grid; place-items: center; width: 2.35rem; height: 2.35rem;
+  color: var(--on-navy); flex-shrink: 0;
+}
+.brandSvg { width: 100%; height: 100%; display: block; overflow: visible; }
+.brandSvg [data-brand-accent] {
+  stroke-dasharray: 12; stroke-dashoffset: 12;
+  transition: stroke-dashoffset var(--t-base) var(--ease-out);
+}
+.brandSvg [data-brand-dot] {
+  transition: transform var(--t-base) var(--ease-out);
+}
+.wordmark:hover .brandSvg [data-brand-accent],
+.wordmark:focus-visible .brandSvg [data-brand-accent] { stroke-dashoffset: 0; }
+.wordmark:hover .brandSvg [data-brand-dot],
+.wordmark:focus-visible .brandSvg [data-brand-dot] { transform: translate(-1.5px, 1.5px); }
+@media (prefers-reduced-motion: reduce) {
+  .brandSvg [data-brand-accent], .brandSvg [data-brand-dot] { transition: none; }
+}
+.wordmarkText { display: grid; line-height: 1.15; }
+.wordmarkText strong { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 450; letter-spacing: -0.02em; }
+.wordmarkText small { font-family: var(--font-mono); font-size: 0.68rem; color: var(--on-navy-soft); letter-spacing: 0.02em; }
+
+.links { position: relative; display: flex; align-items: center; gap: clamp(1.1rem, 2.4vw, 2.4rem); }
+.link {
+  position: relative; display: block; padding: 0.55rem 0.1rem; color: var(--on-navy-soft);
+  font-size: 0.92rem; font-weight: 520; transition: color var(--t-fast);
+}
+.link:hover { color: var(--vermilion-on-navy); }
+.link[aria-current='page'] { color: var(--on-navy); }
+.activeIndicator {
+  position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--vermilion-bright);
+  pointer-events: none;
+}
+.activeIndicator::after {
+  content: ''; position: absolute; right: 0; top: -5px; width: 5px; height: 5px; background: var(--vermilion-bright);
+}
+
+.contactLink {
+  display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.05rem; color: var(--cta-fg);
+  background: var(--cta-bg); font-size: 0.88rem; font-weight: 560; position: relative; overflow: hidden; isolation: isolate;
+  transition: color var(--t-base);
+}
+.contactLink::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--on-navy);
+  transform: translateY(101%); transition: transform var(--t-base) var(--ease-out);
+}
+.contactLink:hover::before { transform: translateY(0); }
+.contactLink:hover, .contactLink:focus-visible { color: var(--navy); }
+.header :focus-visible, .drawer :focus-visible { outline-color: var(--cyan-bright); }
+.languageSwitch {
+  display: inline-flex; align-items: center; gap: 0.38rem; margin-inline-start: auto;
+  font-family: var(--font-mono); font-size: 0.72rem; color: var(--on-navy-soft);
+}
+.languageSwitch button { color: inherit; padding: 0.45rem 0.18rem; }
+.languageSwitch button[aria-pressed='true'] { color: var(--vermilion-on-navy); text-decoration: underline; text-underline-offset: 0.35rem; }
+
+.toggle {
+  display: none; position: relative; width: 2.9rem; height: 2.9rem; border: 1px solid var(--on-navy);
+  align-items: center; justify-content: center;
+}
+.toggle span {
+  position: absolute; left: 0.85rem; right: 0.85rem; height: 1.5px; background: var(--on-navy);
+  transition: transform var(--t-base) var(--ease-out);
+}
+.toggle span:first-child { transform: translateY(-4px); }
+.toggle span:last-child { transform: translateY(4px); }
+.toggle[aria-expanded='true'] span:first-child { transform: rotate(45deg); }
+.toggle[aria-expanded='true'] span:last-child { transform: rotate(-45deg); }
+
+.drawer {
+  position: fixed; inset: var(--nav-h) 0 0 0; z-index: calc(var(--z-nav) - 1); visibility: hidden; opacity: 0; pointer-events: none;
+  padding: 2rem var(--gutter) 3rem; background: var(--navy); overflow-y: auto;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.drawerLinks { display: grid; }
+.drawerLink {
+  display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: baseline; gap: 0.5rem;
+  padding: 1.1rem 0; border-bottom: 1px solid var(--navy-line);
+  font-family: var(--font-serif); font-size: clamp(2rem, 9vw, 3.2rem); letter-spacing: -0.04em; line-height: 1; color: var(--on-navy);
+}
+.drawerIndex { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.02em; color: var(--vermilion-on-navy); }
+.drawerFoot { font-family: var(--font-mono); font-size: 0.78rem; color: var(--on-navy-soft); margin-top: 2rem; }
+
+/* The last item in the drawer is always "Contact" — give it the same CTA weight
+   the desktop nav button carries, so the primary action stays reachable on mobile. */
+.drawerLinks li:last-child { margin-top: 0.8rem; }
+.drawerLinks li:last-child .drawerLink { border-bottom: none; color: var(--cta-fg); background: var(--cta-bg); padding-inline: 1rem; }
+.drawerLinks li:last-child .drawerIndex { color: var(--cta-fg); }
+
+@media (max-width: 960px) {
+  .links { display: none; }
+  .nav { gap: 0.75rem; }
+  .languageSwitch { margin-inline-start: auto; }
+  /* the primary action stays one tap away on mobile: a compact CTA beside the menu button */
+  .contactLink { margin-left: auto; padding: 0.62rem 0.85rem; font-size: 0.82rem; white-space: nowrap; }
+  .toggle { display: inline-flex; flex: none; }
+  .wordmarkText small { display: none; }
+}
+@media (max-width: 430px) {
+  /* the PR monogram carries the identity; the home link keeps its aria-label */
+  .wordmarkText { display: none; }
+  .languageSwitch { font-size: 0.66rem; }
+  .contactLink { display: none; }
+}
