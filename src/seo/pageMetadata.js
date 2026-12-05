@@ -104,7 +104,7 @@ export function getPageMetadata(pathname, language = getLanguageFromPath(pathnam
     alternateLocale: language === 'ar' ? 'en_US' : 'ar_AR',
     siteName: language === 'ar' ? 'بيتر ريمون — الأعمال' : 'Peter Remon — Portfolio',
     structuredData,
-    socialImage: new URL('og/portfolio-share-v3.jpg', SITE_URL).href,
+    socialImage: new URL('og/portfolio-share-v4.jpg', SITE_URL).href,
     socialImageAlt: language === 'ar'
       ? 'بطاقة لمحفظة بيتر ريمون عن تطوير المنتجات الرقمية من الواجهة إلى النظام.'
       : 'Peter Remon portfolio card about building digital products from interface to system.',
